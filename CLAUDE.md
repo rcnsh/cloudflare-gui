@@ -137,6 +137,17 @@ rebuilds. Launch with `cargo run` or `script/run target/debug/cloudflare-gui`. R
 identity (CI, a fresh machine) the runner just runs the binary. While a prompt is open, the window
 shows "Reading the API token from the Keychain…".
 
+`script/bundle` signs ad hoc too, so a locally installed release build needs the same re-sign or the
+prompt comes back:
+
+```sh
+cargo build --release
+script/bundle target/release/cloudflare-gui <version> <out-dir>
+codesign --force --sign "cloudflare-gui (self-signed)" --identifier dev.cloudflare-gui "<out-dir>/Cloudflare GUI.app"
+```
+
+Then copy the app into `/Applications`.
+
 ## Releases
 
 `.github/workflows/release.yml` runs on a `v*` tag. It checks the tag matches the `version` in
